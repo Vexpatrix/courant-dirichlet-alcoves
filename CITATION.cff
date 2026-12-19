@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Courant-sharp Dirichlet eigenvalues on Weyl alcoves in dimensions three and four
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/courant-dirichlet-alcoves
+license: CC-BY-4.0
+keywords:
+- Courant-sharp eigenvalues
+- Nodal domains
+- Weyl alcoves
+- Triality
+- Dirichlet Laplacian
+- Spectral geometry
+- Laplacian eigenvalues
+- Courant's nodal domain theorem
+- Faber-Krahn inequality
+- Affine Weyl groups
+preferred-citation:
+  type: unpublished
+  title: Courant-sharp Dirichlet eigenvalues on Weyl alcoves in dimensions three and four
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-19'
+  year: 2026
+  doi: 10.5281/zenodo.25402779
+  url: https://doi.org/10.5281/zenodo.25402779
+  notes: Preprint deposited on Zenodo.

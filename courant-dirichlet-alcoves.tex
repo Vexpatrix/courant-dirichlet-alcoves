@@ -1,0 +1,704 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tint}{RGB}{225,236,243}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdfauthor={Daniel Duncan},pdftitle={Courant-sharp Dirichlet eigenvalues on Weyl alcoves in dimensions three and four}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\textcolor{accent}{Courant-sharp Dirichlet eigenvalues on Weyl alcoves in dimensions three and four}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{19 December 2026\\[4pt]\small\doi{10.5281/zenodo.25402779}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Dirichlet Laplacian on each irreducible crystallographic alcove
+in dimensions three and four has just two Courant-sharp eigenvalues.
+A count of dominant weights and the Faber--Krahn inequality leave
+173 levels above the second. I divide out the first eigenfunction
+and bound the volume in which a nodal domain can have escaped
+detection. The bound holds on closed boxes of real coefficients.
+Two six-dimensional eigenspaces in type $D_4$ account for more
+than four-fifths of the boxes. Triality reduces each to two families,
+and also gives a useful comparison with the first two eigenfunctions
+in type $F_4$.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Courant-sharp eigenvalues, nodal domains, Weyl alcoves, triality, Dirichlet Laplacian.
+
+\section{Introduction}
+Take the first eigenfunction of an $F_4$ alcove and continue it
+oddly into the six copies that tile a $D_4$ alcove. It now has six
+nodal domains. It has also become a sixteenth eigenfunction.
+
+There are five other independent eigenfunctions at that level.
+The question is whether, between them, the six can manage sixteen
+domains. I obtain an upper bound of fifteen for every real linear
+combination. The same question has a particularly short answer
+for the whole spectrum and all eight alcoves considered here.
+
+\begin{theorem}\label{main}
+On the open alcoves of types $A_3,B_3,C_3,A_4,B_4,C_4,D_4$ and
+$F_4$, with Dirichlet conditions on every face, precisely the first
+and second eigenvalues are Courant-sharp.
+\end{theorem}
+
+Number eigenvalues from one, with multiplicity, and write $n$ for
+the first index of the level. Count the components of the nonzero
+set of a real eigenfunction in the open alcove. A level is
+Courant-sharp if this count can equal $n$.
+
+Here and below the first index suffices even when the level is
+multiple. If there are more than $n$ domains, combine the
+restrictions to $n$ of them, extended by zero, to obtain a nonzero
+function orthogonal to the lower eigenspaces. To see why cutting off at the zeros is
+legitimate, use the smooth odd continuation described below.
+On a segment leaving a domain the function first reaches zero.
+Thus the restriction has the same Lipschitz bound, and has
+zero trace on the walls. Its gradient agrees with the original
+gradient inside the domain and vanishes almost everywhere
+outside. Testing the equation against each restriction gives
+the original quotient. The supports of the restrictions are
+disjoint up to null sets. Thus the combination's Rayleigh quotient
+is the eigenvalue. Equality in the minimum principle makes the
+combination an eigenfunction, although it vanishes on the remaining
+open set. Unique continuation excludes this. Positivity of the
+first eigenfunction and orthogonality then settle the first two
+indices.
+
+There are two rather different finite questions in the proof.
+How far up the spectrum must we go? This one is settled by
+counting lattice points. How many functions at a multiple
+eigenvalue must we examine? A finite sample would leave open
+the possibility of an intervening change in the nodal count.
+I use a finite cover instead. Each member of the cover gives
+one upper bound for all its functions, and neighbouring members
+are allowed to give different bounds for the same function.
+
+For the Dirichlet spectrum by odd reflection see B\'erard
+\cite[Proposition 9]{Ber} and Hoshikawa and Urakawa
+\cite[Theorem 2.2]{HU}. In the plane B\'erard and Helffer
+give the Dirichlet classifications for the three reflection
+triangles \cite[Theorems 1.2, 10.2 and 10.3]{BH}. I use the same separation of the problem into a
+spectral count and a nodal count. The second count here is a
+computer-assisted inequality. It allows a singular zero to occur
+anywhere in a box of coefficients, including on its boundary.
+
+\section{Counting weights}
+Use $c=\lambda/(4\pi^2)$ for the energy, $r$ for the dimension
+and $T$ for the alcove. The following conventions fix the scale.
+
+\begin{itemize}
+\item In type $A_r$ take $x_1>\cdots>x_{r+1}$ of sum zero and
+$x_1-x_{r+1}<1$. The weights are integral tuples with their means
+subtracted. The volume is $\sqrt{r+1}/(r+1)!$, by projecting the
+ordered unit simplex with last coordinate zero.
+\item In type $C_r$ take $1/2>x_1>\cdots>x_r>0$. The weights are
+integral. Write $V=1/(2^r r!)$ for this volume. In type $B_r$ take
+\[
+ x_1>x_2>\cdots>x_r>0,\qquad x_1+x_2<1 .
+\]
+The part with $x_1>1/2$ is a second copy of $C_r$ by reflection
+in $x_1=1/2$. For $D_r$ keep $x_1+x_2<1$ and take
+$x_1>\cdots>x_{r-1}>|x_r|$. This adds the reflection in
+$x_r=0$. The volumes are therefore $2V$ and $4V$ respectively.
+
+In both cases take all integral and all half-odd-integral
+tuples. Both signs for the last coordinate count in $D$ when it is
+nonzero.
+\item In type $F_4$ take
+\[
+ x_2>x_3>x_4>0,\quad x_1>x_2+x_3+x_4,\quad x_1+x_2<1 .
+\]
+The weights are as in $B_4$. The coroot lattice has covolume two.
+The orbit of $e_1$ consists of the 24 short roots. Signed
+permutations give the eight coordinate vectors with either sign,
+and reflection in the half-sum followed by sign changes gives
+the sixteen half-vectors. There are no further images. The set of 24 vectors is
+preserved by the generators. For example reflection in the
+half-sum subtracts half the coordinate sum from each entry.
+On a half-vector this either fixes the vector, negates it or
+produces a signed coordinate vector. The stabilizer permutes the six short
+roots perpendicular to $e_1$ by all signed permutations of the
+last three coordinates. Thus $|W|=24\cdot48=1152$ and $|T|=1/576$.
+\end{itemize}
+
+Let $W$ be the finite reflection group. Composing the affine wall
+reflection with its parallel linear reflection gives translation by
+the coroot associated to the highest root. Its conjugates
+generate the coroot lattice $L$. In these coordinates this is the
+zero-sum integral lattice in $A$, the integral lattice in $C$, and
+the even-sum integral lattice in the other three cases. Dualizing
+gives the weights above.
+
+For instance in the even-sum lattice we can test a proposed
+weight $w$ against $e_i-e_j$ and $e_i+e_j$. The first test
+makes all fractional parts equal and the second makes twice
+that fractional part integral. Conversely either choice pairs
+integrally with every vector of even sum. Keeping only integral
+weights here would already change the first index at several
+of the small levels.
+
+Continue a Dirichlet eigenfunction oddly. Its Fourier coefficients
+on $\R^r/L$ alternate on each $W$-orbit, so an orbit meeting a
+linear mirror contributes nothing. Each remaining orbit gives
+one complex basis function
+\[
+ A_w(x)=\sum_{g\in W}\det(g)e^{2\pi i\langle gw,x\rangle},
+ \qquad c=|w|^2 ,
+\]
+with $w$ strictly dominant. Conversely the sum vanishes on every
+wall. Taking real and imaginary parts in conjugate pairs preserves
+the count as a real dimension. To enumerate, impose the chamber
+inequalities without the affine wall on the weights. In $A$ first
+set the smallest entry of the integral tuple to zero. The largest
+is at most $\sqrt{2c}$ by Cauchy--Schwarz.
+
+Write $\rho$ for the sum of the fundamental weights. Its simple
+coroot pairings are all one. Every strictly dominant $w$ is
+$\rho+\mu$ with $\mu$ dominant. In particular $\rho$ gives the
+ground state. With $\omega_r$ the unit ball volume and $j$ the
+first positive zero of $J_{r/2-1}$ put
+\[
+ R=\frac{|T|}{\omega_r}\left(\frac{2\pi\sqrt c}{j}\right)^r .
+\]
+By Faber--Krahn each domain occupies at least $1/R$ of $T$.
+We can discard a level as soon as $n>R$.
+
+The advantage of using $R$ is that no information about the
+zeros is needed. The disadvantage is that to use it on the
+whole tail we need a lower bound for the index on the same
+scale. The distance by which a lattice point may miss a
+prescribed point in the chamber is enough for this purpose.
+
+\begin{lemma}
+For $c>|\rho|^2$ the number of states strictly below $c$ is at least
+$|T|\omega_r(\sqrt c-|\rho|)^r$.
+\end{lemma}
+\begin{proof}
+In the dominant sector of the ball of radius $\sqrt c-|\rho|$
+round each fundamental-weight coordinate up to the next integer.
+The displacement has norm at most $|\rho|$ because decreasing any
+of the coefficients of their sum from one towards zero can
+only decrease its squared norm. Indeed the Gram matrix of the
+fundamental weights is the inverse of the simple coroot Gram
+matrix $G$. The latter is positive definite with nonpositive
+off-diagonal entries. For $s$ at least its largest eigenvalue,
+$I-G/s$ is entrywise nonnegative with spectral radius less
+than one. Summing its powers gives $sG^{-1}$, proving the
+required entrywise inequality. Apart from a null set
+this gives a strictly dominant point of norm less than $\sqrt c$.
+Each image accounts for at most one lattice parallelepiped. Divide
+the ball volume by $|W|$ and by the covolume of the weight lattice.
+The resulting factor is $\operatorname{covol}(L)/|W|=|T|$.
+\end{proof}
+
+The ratio of this bound to $R$ increases with $c$. It is
+\[
+ \omega_r^2\left(\frac{j}{2\pi}\right)^r
+ \left(1-\frac{|\rho|}{\sqrt c}\right)^r .
+\]
+The cutoff column below gives a point where the ratio already
+exceeds one. In dimension three $j=\pi$. In dimension four the
+endpoints $3.8317059702075123156$ and that number plus $10^{-19}$
+give opposite signs for $J_1$ by ball arithmetic. The series gives
+positivity through one and consecutive positive zeros are separated
+by at least $\pi$, by comparison for $\sqrt t J_1(t)$ with squared
+frequency $1-3/(4t^2)$. This identifies the first zero.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Type & $c_1$ & $c_2$ & Cutoff & Levels & Max.\ dim. & Boxes\\
+\midrule
+$A_3$&5&$35/4$&400&11&3&52\\
+$B_3$&$35/4$&14&400&18&2&22\\
+$C_3$&14&21&400&19&2&20\\
+\midrule
+$A_4$&10&$74/5$&146&19&6&1,048\\
+$B_4$&21&29&307&27&4&597\\
+$C_4$&30&39&438&36&3&231\\
+$D_4$&14&21&205&15&6&11,279\\
+$F_4$&39&51&569&44&3&236\\
+\bottomrule
+\end{tabular}
+\end{center}
+The levels include the first two in each row. The last column
+concerns only the remaining levels. For a check on the normalization,
+$A_{2\rho}(x)=A_\rho(2x)$ has $2^r$ domains by the affine tiling.
+In the first three rows its energies are $20,35,56$.
+
+\section{Removing the boundary zeros}
+A cell touching a Dirichlet face has a zero in it before the
+calculation starts. Divide by $A_\rho$. After a constant phase
+change the denominator is positive in the interior. The division
+can be done entirely with integers.
+
+Let $m_\mu$ be the sum of exponentials on the \emph{distinct}
+points of $W\mu$. Then
+\[
+ A_\rho m_\mu=\sum_{y\in W\mu}A_{\rho+y}.
+\]
+Fold each index to the dominant chamber, retaining the determinant
+sign and dropping singular terms. The scalar product
+$\langle \rho,y\rangle$ has a unique maximum at $\mu$ on this
+orbit. Solve for $A_{\rho+\mu}/A_\rho$. Every other quotient on
+the right has smaller squared norm in its numerator index. At
+$\mu=0$ the answer is one.
+
+There is a useful way to check the division. The alternating
+denominator is, up to a constant phase,
+\[
+ \prod_{\alpha>0}2\sin\big(\pi\langle\alpha,x\rangle\big)
+\]
+by the Weyl denominator identity. Each positive root pairs
+with an interior point between zero and one. Thus the division
+leaves every interior sign unchanged after the common choice
+of phase. Alternatively the positivity follows from simplicity
+of the ground state. Multiplying a proposed quotient by the
+denominator must recover a sum supported on the one frequency
+sphere of squared radius $c$.
+
+Call the resulting polynomial $\chi_\mu$. A conjugate pair gives
+$\Re\chi_\mu,\Im\chi_\mu$. A self-conjugate term gives just the
+real part. Take a largest coefficient in modulus and divide by it.
+It is now one and all the others are in $[-1,1]$. For example, in a space of dimension three this
+gives three squares of coefficients. A vector $(2,-2,1)$ is
+represented both by $(1,-1,1/2)$ and by $(-1,1,-1/2)$.
+A tie merely puts the same nodal count in two calculations.
+
+\paragraph{Symmetries of the coefficient boxes.}
+I use three symmetries. In each case an allowed change of
+coefficients gives a function with the same number of domains.
+
+In $B$ the map $x_1\mapsto1-x_1$ interchanges the first order
+wall and the affine wall. Reflection of the first coordinate about zero
+belongs to the finite group. What remains is translation by
+$e_1$. In $A_w/A_\rho$ a frequency $\nu$ acquires the factor
+$e^{2\pi i\nu_1}=(-1)^{2\nu_1}$. The coordinates of $2\nu$
+are either all even or all odd. Further, the frequencies in
+the quotient differ from $w-\rho$ by integral vectors, since
+the roots of $B_r$ are integral. Thus one coordinate of
+$2(w-\rho)$ gives the sign of the whole quotient. Subtracting
+$\rho$ matters when the ground weight is half-integral.
+After normalization we may take the first coefficient of
+the opposite parity nonnegative.
+
+In $A_4$ translate by the first fundamental weight and fold back
+into $T$. In this simply laced system a
+weight pairs integrally with every root. The translation
+therefore takes the whole alcove to another alcove. One
+element of the affine reflection group brings it back.
+In particular the resulting map is an isometry of $T$.
+The quotient is invariant under the returning element. Every frequency of $\chi_\mu$ is congruent to
+$\mu$ modulo the root lattice. Indeed a reflection changes a
+weight by an integral multiple of a root, and the recursion
+preserves the congruence. Translation therefore multiplies
+the quotient by a single fifth root of unity. For the first pair on which this action is nontrivial the five rotations of the coefficient vector $(a,b)$ give five
+directions equally spaced modulo $\pi$. Some direction is
+within $\pi/10$ of the real axis. We may therefore arrange that
+$|b|\le\tan(\pi/10)|a|<|a|/3$ when $a\ne0$. If the pair vanishes
+the weak inequality $3|b|\le|a|$ suffices. Rotate before choosing
+the largest coefficient.
+
+The third symmetry deserves a section of its own.
+
+\section{Six choices at the sixteenth eigenvalue}
+The three outer vertices of the $D_4$ diagram can be permuted
+arbitrarily. The map on simple roots preserves their Gram matrix
+and fixes the highest root, so these permutations act by isometries
+of the alcove. If $2\mu=(a,b,k,d)$, record the central label
+$(b-k)/2$ and the three outer labels
+\[
+ \left((a-b)/2,\ (k+d)/2,\ (k-d)/2\right).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\node[draw=accent,fill=tint,circle,minimum size=8mm] (O) at (0,0) {$2$};
+\foreach \i/\a/\k in {1/180/1,2/60/4,3/-60/3}{
+ \node[draw=accent,fill=white,circle,minimum size=8mm] (n\i) at (\a:1.6) {$\k$};
+ \draw[accent,thick] (O)--(n\i);}
+\node[right,align=left] at (1.85,0) {\small The three outer roots are\\[3pt]
+ $\alpha_1=e_1-e_2$,\\
+ $\alpha_4=e_3+e_4$,\\
+ $\alpha_3=e_3-e_4$.};
+\end{tikzpicture}
+
+\small The central root is $\alpha_2=e_2-e_3$. The subscripts label roots.
+\end{center}
+There is a second action. Translate by a weight and fold back as
+in type $A$. Modulo the root lattice the outer fundamental weights
+$e_1,(1,1,1,1)/2,(1,1,1,-1)/2$ represent the three nonzero elements
+of $\Z_2^2$. Each pairs integrally with itself and half-integrally
+with the other two. Each translation therefore reverses two signs.
+Together with overall sign this allows all eight choices on three
+different nonzero classes.
+
+At each $D_4$ level of multiplicity three retained in Section 2,
+substitution gives a single permutation orbit of outer labels. At odd energies the classes are distinct and nonzero.
+Thus any of the three coefficients can be put first. At odd
+energies take the other two nonnegative as well.
+
+At $c=39$ and 51 the central label is zero. The following are the
+pairs of outer labels, displayed in cyclic order of the positions.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Class position & $39$ & $51$\\
+\midrule
+1 & $(1,2,0),\ (1,0,2)$ & $(0,3,1),\ (0,1,3)$\\
+2 & $(0,1,2),\ (2,1,0)$ & $(1,0,3),\ (3,0,1)$\\
+3 & $(2,0,1),\ (0,2,1)$ & $(3,1,0),\ (1,3,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In row $i$ take the half-sum $U_i$ and half-difference $W_i$ of
+the two quotients in the indicated order. Permutations act on
+the two triples in the same way except that an odd permutation
+also reverses the whole $W$ triple. Why are these the pairs? At 39 the one odd outer label
+identifies the nonzero class. At 51 there are two odd outer
+labels. The sum of their two classes is the third nonzero class,
+so it is now the position of the zero that identifies the class.
+Thus translations act on both entries of a row together. A
+cyclic permutation preserves the two columns and a
+transposition interchanges them, accounting for the extra
+sign on the differences.
+
+With normalized torus measure the squared norms of $U_i,W_i$
+are $640,16$ at 39 and $2752,80$ at 51. These integers follow by
+summing the squares of the Fourier coefficients in the recursion.
+Different rows are orthogonal by translation, and interchanging the
+other two positions gives orthogonality within a row. I use
+$2U_i,12W_i$ to bring the sizes closer together.
+
+Expand in these six rescaled functions. Choose a coefficient
+of largest absolute value, and order its triple by decreasing
+absolute value. Now the permutation has been made. If we chose
+the $W$ triple, its possible extra minus sign has already
+occurred. The translations give the four even sign changes
+on this ordered triple. Multiplication of the whole function
+by $-1$ gives the remaining four. Thus we can make all three
+coefficients nonnegative and divide by the first. The same
+operations have also acted on the other triple. There is no
+further choice of its signs.
+
+The two possibilities are
+\[
+ (1,a,b,s,t,u),\qquad (s,t,u,1,a,b),
+ \qquad 1\ge a\ge b\ge0,\quad |s|,|t|,|u|\le1 .
+\]
+For example the point $a=b=1$ represents a three-way tie.
+It must be covered just as the interior of the triangle
+$0<b<a<1$ is covered.
+
+\paragraph{Two examples.}
+The $F_4$ alternants of energies 39 and 51 have 1152 terms each.
+Split each orbit into its six $D_4$ orbits. The signs on their
+dominant representatives alternate within the rows of the table
+and agree down each column, up to overall sign. One way of
+checking the signs is to start at the $F_4$ dominant weight and
+change sign at each simple reflection. The additional reflection
+to use with signed permutations is in $(1,-1,-1,-1)^\perp$.
+Pairing the two signs of the last coordinate also gives the three
+$B_4$ alternants. Thus on restoring $A_\rho$ the sum of the three
+$W_i$ is proportional to the corresponding $F_4$ alternant.
+It has six domains at 39 and twelve at 51, by the subdivision
+and the first two indices on $F_4$. At the origin the $F_4$
+denominator has order 24 by its positive-root product. The $D_4$
+denominator removes twelve of these zeros, counted with order.
+
+At 39 there is a simpler example. Expansion in the same frequencies
+gives, up to sign,
+\[
+ W_1=16\left(\prod_{i=1}^4\sin(2\pi x_i)\right)
+                     \sum_{i=1}^4\cos(2\pi x_i).
+\]
+The sines cut $T$ into four $C_4$ alcoves. Ordered cosines on each
+give a convex simplex in which a hyperplane cuts off each sign.
+Negating and reversing the cosines preserves the original volume
+by reflection and reversal of the angles. This gives eight domains
+of equal volume.
+
+\section{How much of a domain can be missed?}
+The following elementary observation is the reason the calculation
+is feasible. Suppose a collection of connected sets of strict sign
+has been found in $T$. Keep any $K$ of them with union of relative
+volume $v$. At most $K$ domains meet the union. Every other domain
+must fit in its complement, so
+\begin{equation}\label{basic}
+ \nu\le K+\lfloor R(1-v)\rfloor .
+\end{equation}
+Suppose the sets are disjoint. Before taking the floor, keeping
+one more of relative volume $v_0$ changes the right side by
+$1-Rv_0$. This explains the choice to keep just those larger
+than $1/R$. In particular the discovery of a tiny positive component
+need not be allowed to increase the bound.
+
+\subsection{Volumes}
+Use a grid of step $1/m$ in $t_i=x_i-x_{r+1}$ in $A$, in
+$t_i=2x_i$ in $B,C,D$, and in $t=x$ in $F$. Retain the intersection
+of each closed cube with the alcove when it has positive volume.
+For ordered coordinates the lower indices are weakly decreasing.
+If the tied runs have lengths $h_i$, the weight of the piece is
+$r!/\prod h_i!$ since just one ordering within each run is kept.
+The total is $m^r$. In $B$ add the reflection across $t_1=1$ and in
+$D$ also the reflection across $t_r=0$, doubling the total each
+time. Denote total weight by $M$.
+
+For $F_4$ a cube with lower indices $(a,b,c',d)$ must have
+$b\ge c'\ge d\ge0$, $a\ge b+c'+d$ and $a+b<m$. For each such
+cube intersect all independent sets of four bounding planes of
+the cube and alcove. Keep the feasible vertices. From one vertex
+cone to every facet missing it and repeat on each facet. Rank
+tests discard lower-dimensional intersections, and identical
+facets are used once. Rational determinants give the volumes.
+Their sum must be $1/576$. Multiply by a common denominator to
+obtain integer weights.
+
+To see that the list of cubes is complete, consider an interior
+point away from grid planes. Its first coordinate exceeds the
+sum of the last three. Taking integer parts after multiplication
+by $m$ gives $a\ge b+c'+d$. The upper wall gives $a+b<m$.
+These necessary tests can leave a piece of volume zero, which
+the vertex calculation discards. In the coning step a ray from
+the chosen vertex through an interior point first leaves on a
+facet missing the vertex. Except for rays meeting a lower
+dimensional face this facet is unique. Thus the simplices have
+disjoint interiors at each step of the calculation.
+
+\subsection{Strict signs on whole cubes}
+In the angles $2\pi t/D$ the denominators $D$ are $r+1,4,2$
+for $A$, for $B,C,D$ and for $F$, respectively. Put
+$\eta=(2\pi/(Dm))^2/8$. On a full cube let $C(G)$ denote the
+maximum over its corners. With derivatives in the angles,
+\begin{equation}\label{interp}
+ \sup G\le C(G)+\sum_i\max(0,\sup(-\eta\partial_{ii}G)).
+\end{equation}
+In one variable subtract the linear interpolant and bound the
+remainder by a parabola vanishing at the endpoints. For several
+variables telescope the successive interpolants, each a positive
+operator of norm one.
+
+Apply \eqref{interp} again to each expression under a supremum.
+After keeping corner values through derivative order $2p$, add
+\[
+ \eta^{p+1}\sum_k |a_k|\,|k|^{2p+2}
+\]
+for the uncomputed part, with absolute Fourier amplitudes bounded
+over the coefficient box. Indeed positive part is increasing and
+1-Lipschitz, and summing the ordered derivative paths gives the
+multinomial expansion of $|k|^{2p+2}$. Take $p=2$, or 3 for $F$.
+
+For example, at $p=2$ the stored corner data for a term with
+frequency $k$ have multipliers $1,\eta k_i^2,\eta^2 k_i^2k_j^2$.
+The last multiplier is the same for $(i,j)$ and $(j,i)$.
+We store it once and use it on both paths. In estimating the
+omitted terms each path must still be counted. Their sum for
+that frequency is $\eta^3(\sum_i k_i^2)^3$ times its absolute
+amplitude.
+For the six-mode calculation group frequencies with the same
+coordinate moduli. Even sign changes preserve the quotient, so
+each group is a cosine product plus a sine product. Indeed a
+product with sines on a proper nonempty subset of the four
+coordinates changes sign on reversing one coordinate in the
+subset and one outside. Its coefficient vanishes. When a
+frequency coordinate is zero only the cosine product remains. Use the sum
+of the two absolute product coefficients in this remainder. The
+product-to-sum formula gives the same bound term by term before
+cancellation.
+
+Apply this test to the trigonometric polynomial and its
+negative. A strictly negative upper bound proves
+the sign throughout the full closed cube for every member of the
+box. Leave everything else undecided.
+
+\subsection{Using the neighbours}
+Join pieces of the same definite sign across grid faces. The
+segment between interior points of two adjacent cubes stays in
+the convex alcove and crosses their common face. Conversely a
+path in an open sign domain can avoid the grid skeleton of
+codimension two. These two facts justify the following refinements
+of \eqref{basic}.
+
+\begin{enumerate}
+\item Keep every definite component and use a separate floor
+$\lfloor Rv/M\rfloor$ for each connected cluster of undecided
+pieces of weight $v$.
+\item For a given sign remove pieces definitely of the opposite
+sign. In each surviving cluster of weight $v$ with $k$ definite
+components of total weight $a$ use
+\[
+ \min\{\lfloor Rv/M\rfloor,\ k+\lfloor R(v-a)/M\rfloor\}.
+\]
+The first entry allows the cluster its entire volume. For the
+second entry at most $k$ domains of this sign meet the definite
+pieces. Every other one has to fit in the space of weight
+$v-a$. We can take the better bound separately in each cluster
+before summing over clusters and the two signs.
+\item On ordered grids test first derivatives as well, with
+$p=1$ and the Fourier amplitudes of the derivative. Mark a
+piece for a sign if every point of that sign can
+reach a retained component without losing its sign. Both marks
+hold in retained pieces. Where a coordinate derivative is
+positive, positive points can move forward to a marked neighbour
+and negative points backward. Reverse the directions for a
+negative derivative. Transfer a mark only from an existing
+neighbour.
+
+A starting point on a grid face can be moved slightly into the
+interior of its cube within a ball of strict sign in the open
+alcove. In ordered coordinates a step towards a possible tie
+requires the two lower indices to differ by at least one.
+At the crossing the moving coordinate is a grid value and the
+other lies strictly between grid values. The order is therefore
+strict. Reflecting a block of cubes preserves this argument.
+At a seam the first coordinate can reach one since the second
+is strictly below one, and in $D$ the last can reach zero since
+the penultimate is positive. The derivative test holds on the
+closed cube, so the sign persists to the face and a little
+way into the marked neighbour.
+After twelve passes apply the separate floors to the complement
+of the doubly marked pieces. There is no need to reach a fixed
+point.
+\end{enumerate}
+
+\section{The finite verification}
+For ordinary levels bisect a longest free interval of a coefficient
+box, breaking ties in index order. Start from all the normalized
+boxes of Section 3 with the reductions described there and in Section~4. Omit a box only for a strict violation of the $A_4$
+slope inequality. Stop on finding its exact dyadic endpoints in
+the ancillary list and consume that entry. Every branch must close
+and the list must be exhausted.
+
+For the two six-mode levels begin with half-unit cubes in the five
+free variables of each family. Skip a box if $\max a\le\min b$.
+Otherwise either one listed box contains it or a coordinate
+midpoint separates the listed boxes. In the latter case repeat
+on both halves. This covers $a>b$. The union of the finitely
+many closed boxes is closed, so it contains the diagonal $a=b$
+as well, including its endpoints.
+Here are the results using \eqref{basic} alone.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$c$ & $m$ & Boxes & Largest upper bound & $n$\\
+\midrule
+39&24&2,424&15&16\\
+&36&6,918&15&16\\
+&48&931&15&16\\
+51&20&724&37&38\\
+&28&200&37&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns differ by one. There is no assertion that
+any function attains the smaller integer.
+
+For comparison, the other multiple levels above the second
+in $D_4$ require just 79 boxes. Their distribution gives a
+short independent check on the indexing.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$c$ &29&30&35&41&45&46&49&50\\
+$n$ &6&9&12&22&26&29&32&35\\
+Boxes &28&27&4&2&2&5&3&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 39 the first two mesh orders account for 9,342 boxes.
+Only the remaining 931 have to be tested at order 48. The
+orders are chosen separately for the different parts of the
+coefficient space.
+
+Here is one calculation at the coarsest mesh for 39. In the
+first family take
+\[
+ a,b\in[0,1/4],\quad s\in[-1,-3/4],\quad
+ t\in[-3/4,-1/2],\quad u\in[-1/2,0].
+\]
+We may include $b>a$ in the sign test. A sufficient calculation
+keeps four components of weights $253042$, $262894$, $82908$ and
+$84434$. They account for $683278$ out of
+$4\cdot24^4=1327104$. Since $R<23.214$, this gives
+\[
+ 4+\left\lfloor23.214\,\frac{1327104-683278}{1327104}
+ \right\rfloor=15.
+\]
+The eleven in the floor pays for everything still unresolved.
+In particular it would be quite wrong to take the four
+components as a count of the nodal domains.
+
+\paragraph{Arithmetic.}
+Reduce phases modulo $Dm$. Arb checks that each integer in a
+scaled trigonometric table differs by less than one unit from
+the scaled exact value. Charge the absolute row sum in table units
+for a dot product. The scale times this sum fits in a signed
+64-bit word. Enclose the conversion to double precision, the
+powers of $\eta$ and the amplitude errors outwards. At a
+corner, let $[l,h]$ enclose a sample and let $[a,b]$ be the
+coefficient interval. Take the least and greatest of
+$al,ah,bl,bh$ with outward rounding. Add over the modes before
+taking the corner maxima. This permits a coefficient to cross
+zero inside a box. The CUDA kernels use
+directed arithmetic with contraction disabled. Face unions point
+towards a smaller index and retry failed atomic updates. Accumulate
+integer weights after all joins, checking index and total sizes.
+Use a checked dyadic upper bound for $R$ and rational arithmetic
+in the floors. The proof assumes correct ball arithmetic, compiler
+and device operations.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B verify.py} in the ancillary directory with
+assertions enabled. The calculation uses python-flint and NumPy,
+SymPy for rational clipping in $F_4$, and CuPy with CUDA.
+One can first run \texttt{python -B geometry.py} without CuPy or
+a GPU. This gives the spectral counts, checks the $D_4$ diagram
+data and computes the clipped $F_4$ volumes. The spatial
+exclusions require the full run. The option \texttt{-{}-list} prints the energies,
+indices, multiplicities, bounds, decisions, methods and box counts.
+The data specify intervals and mesh orders. The program reconstructs
+the spectrum and the polynomials, checks coverage and computes
+each bound afresh. In the two six-mode cases it also checks every
+recorded integer for equality. There are 189 levels and 13,485
+boxes. All 42 remaining levels in dimension three and all 131 in
+dimension four give strict inequalities. This proves
+Theorem~\ref{main}.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\item[]\textit{Where an arXiv version is listed, numbered references follow that version.}
+\bibitem{Ber} P. H. B\'erard, Spectres et groupes cristallographiques I.
+Domaines euclidiens, \emph{Invent. Math.} \textbf{58} (1980), 179--199.
+\doi{10.1007/BF01403168}.
+\bibitem{HU} Y. Hoshikawa and H. Urakawa, Affine Weyl groups and the boundary value eigenvalue problems of the Laplacian,
+\emph{Interdiscip. Inform. Sci.} \textbf{16} (2010), 93--109. \doi{10.4036/iis.2010.93}.
+\bibitem{BH} P. B\'erard and B. Helffer, Courant-sharp eigenvalues for
+the equilateral torus, and for the equilateral triangle,
+\emph{Lett. Math. Phys.} \textbf{106} (2016), 1729--1789.
+\doi{10.1007/s11005-016-0819-9}. \arxiv{1503.00117v3}.
+\end{thebibliography}
+\end{document}
